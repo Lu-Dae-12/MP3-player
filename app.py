@@ -8,7 +8,7 @@ window.geometry("320x260")
 # --- pack() is used for the window's own widgets ---
 title = tk.Label(
     window, text="Free robux here! (Not a scam)",
-    font=("Times New Roman", 18, "italic"), fg="#cc75dd", bg="#e8eef7",
+    font=("Times New Roman", 18, "italic"), fg="#cc75dd", bg="#ffffff",
 )
 title.pack(pady=(15, 5))
 
