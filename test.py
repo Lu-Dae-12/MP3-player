@@ -14,5 +14,4 @@ def egg():
     else:
         pygame.mixer.music.unpause()
         paused = False
-
 egg()
