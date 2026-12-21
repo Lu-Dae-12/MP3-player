@@ -9,7 +9,7 @@ playing=False
 paused = False
 # --- pack() is used for the window's own widgets ---
 title = tk.Label(
-    window, text="Free robux here! (Not a scam)",
+    window, text="Music",
     font=("Times New Roman", 18, "italic"), fg="#cc75dd", bg="#ffffff",
 )
 title.pack(pady=(15, 5))
@@ -17,17 +17,20 @@ title.pack(pady=(15, 5))
 card = tk.Frame(window, bg="white", relief="groove", bd=2)
 card.pack(padx=20, pady=10, fill="x")
 
-def egg(): 
-    global playing
+def egg(playing): 
+    
     global paused
     if playing == False:
         pygame.mixer.music.load("all.mp3")
         pygame.mixer.music.play()
         playing = True
-    elif paused == False:
+        return playing
+    elif playing == True:
+        print("jyht")
         pygame.mixer.music.pause()
         paused = True
     else:
+        print(",jhewfk")
         pygame.mixer.music.unpause()
         paused = False
 
@@ -37,7 +40,7 @@ submit = tk.Button(
     bg="#2b6cb0", fg="white",
     activebackground="#1a4a80", activeforeground="white",
     cursor="hand2", padx=20, pady=4,
-    command=egg()
+    command=egg(playing)
 )
 submit.pack(pady=10)
 
