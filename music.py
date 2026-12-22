@@ -17,31 +17,40 @@ title.pack(pady=(15, 5))
 card = tk.Frame(window, bg="white", relief="groove", bd=2)
 card.pack(padx=20, pady=10, fill="x")
 
-def egg(playing): 
-    
+def egg(): 
+    global playing
     global paused
     if playing == False:
         pygame.mixer.music.load("all.mp3")
         pygame.mixer.music.play()
         playing = True
-        return playing
-    elif playing == True:
-        print("jyht")
+    elif paused == False:
         pygame.mixer.music.pause()
         paused = True
     else:
-        print(",jhewfk")
         pygame.mixer.music.unpause()
         paused = False
 
+
+
 submit = tk.Button(
-    window, text="play/pause",
+    window, text="play",
     font=("Comfortaa", 12, "bold"),
     bg="#2b6cb0", fg="white",
     activebackground="#1a4a80", activeforeground="white",
-    cursor="hand2", padx=20, pady=4,
-    command=egg(playing)
-)
+    cursor="hand2", padx=20, pady=4,)
+
+command=egg(playing)
+
+pause = tk.Button(
+    window, text="pause",
+    font=("Comfortaa", 12, "bold"),
+    bg="#2b6cb0", fg="white",
+    activebackground="#1a4a80", activeforeground="white", command=""
+    cursor="hand2", padx=20, pady=4,)
+
+
 submit.pack(pady=10)
+pause.pack(pady=10)
 
 window.mainloop()
